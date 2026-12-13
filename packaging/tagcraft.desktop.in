@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=TagCraft
+GenericName=Gestore libreria musicale
+Comment=Gestisci i tag della libreria MP3
+Exec="@CMAKE_INSTALL_FULL_BINDIR@/TagCraft"
+Icon=tagcraft
+Terminal=false
+Categories=Qt;AudioVideo;Audio;
+Keywords=mp3;tag;musica;music;id3;

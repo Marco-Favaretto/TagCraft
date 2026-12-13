@@ -155,16 +155,27 @@ target_link_libraries(TagCraft
         TagLib::TagLib
 )
 
+include(GNUInstallDirs)
+
 install(TARGETS TagCraft
     BUNDLE  DESTINATION .
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
 )
 
-qt_generate_deploy_app_script(
-    TARGET TagCraft
-    OUTPUT_SCRIPT deploy_script
-    NO_UNSUPPORTED_PLATFORM_ERROR
-)
-
-install(SCRIPT ${deploy_script})
+if(UNIX AND NOT APPLE)
+    # Voce nel menu di KDE / KRunner e icona
+    configure_file(packaging/tagcraft.desktop.in tagcraft.desktop @ONLY)
+    install(FILES ${CMAKE_CURRENT_BINARY_DIR}/tagcraft.desktop
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
+    install(FILES packaging/tagcraft.png
+        DESTINATION ${CMAKE_INSTALL_DATADIR}/icons/hicolor/256x256/apps)
+else()
+    # Il deploy delle librerie Qt serve solo su Windows/macOS
+    qt_generate_deploy_app_script(
+        TARGET TagCraft
+        OUTPUT_SCRIPT deploy_script
+        NO_UNSUPPORTED_PLATFORM_ERROR
+    )
+    install(SCRIPT ${deploy_script})
+endif()
